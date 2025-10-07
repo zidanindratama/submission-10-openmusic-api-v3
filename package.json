@@ -1,0 +1,46 @@
+{
+  "name": "submission-10-openmusic-api-v3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "worker": "node worker.js",
+    "db:setup": "node ./sql/run.js",
+    "migrate": "dotenv -e .env -- node-pg-migrate up -m ./migrations",
+    "migrate:down": "dotenv -e .env -- node-pg-migrate down -m ./migrations",
+    "migrate:reset": "dotenv -e .env -- node-pg-migrate redo -m ./migrations",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@hapi/hapi": "^21.4.3",
+    "@hapi/inert": "^7.1.0",
+    "@hapi/jwt": "^3.2.1",
+    "amqplib": "^0.10.9",
+    "auto-bind": "^5.0.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.2",
+    "joi": "^18.0.1",
+    "node-pg-migrate": "^8.0.3",
+    "nodemailer": "^7.0.6",
+    "pg": "^8.16.3",
+    "redis": "^5.8.2",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "dotenv-cli": "^10.0.0",
+    "eslint": "^8.57.1",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-promise": "^6.6.0",
+    "nodemon": "^3.1.10"
+  }
+}

@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: openmusic-redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: openmusic-rabbitmq
+    ports:
+      - "5672:5672" # AMQP (dipakai amqplib)
+      - "15672:15672" # UI Management
+    environment:
+      RABBITMQ_DEFAULT_USER: openmusic
+      RABBITMQ_DEFAULT_PASS: supersecret
+    restart: always
