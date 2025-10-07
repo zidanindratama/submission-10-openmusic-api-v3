@@ -311,31 +311,6 @@ curl -X POST http://localhost:5000/export/playlists/playlist-xyz \
 
 ---
 
-## 🧪 Pengujian (Postman)
-
-1. Import collection & environment.
-2. Set variable `{{port}} = 5000`.
-3. Urutan:
-
-   1. Users
-   2. Authentications
-   3. Albums (+ covers, likes)
-   4. Songs
-   5. Playlists (+ songs)
-   6. Collaborations (opsional)
-   7. Activities
-   8. Export playlists
-
-4. Bersihkan data:
-
-```sql
-TRUNCATE albums, songs, users, authentications, playlists,
-         playlist_songs, playlist_song_activities, collaborations
-RESTART IDENTITY CASCADE;
-```
-
----
-
 ## 🐛 Error Handling
 
 | Kondisi                       | Kode | Body                                                                  |
